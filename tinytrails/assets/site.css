@@ -1,0 +1,108 @@
+:root {
+  --ink: #361656;
+  --text: #51425c;
+  --purple: #5625b6;
+  --paper: #fff9ec;
+  --gold: #ffd66b;
+  --mint: #d7f6ec;
+  font-family: ui-rounded, "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ol { margin: 0 }
+img { display:block; height:auto }
+a { color:var(--purple); font-weight:700; text-underline-offset:.2em }
+a:hover { color:#7c2d82; text-decoration:underline }
+:focus-visible { outline:3px solid #006c83; outline-offset:5px }
+.skip { position:absolute; left:1rem; top:-5rem; padding:.75rem; background:white; z-index:4 }
+.skip:focus { top:1rem }
+.wrap { width:min(1130px, 90%); margin:auto }
+header, footer, nav, .brand, .button { display:flex; align-items:center }
+header, footer { justify-content:space-between; gap:1rem; padding-block:1.35rem }
+header { border-bottom:2px dashed #47205822 }
+nav { gap:clamp(1rem, 3vw, 2.4rem) }
+nav a, .brand { display:flex; align-items:center; min-height:44px; color:var(--ink); text-decoration:none }
+nav a[aria-current] { text-decoration:underline 4px var(--gold); text-underline-offset:.38em }
+.brand { gap:.7rem; font-size:1.45rem; line-height:1; font-weight:700; letter-spacing:-.025em }
+.brand img { border-radius:24%; box-shadow:0 2px var(--ink) }
+footer { color:var(--text); font-size:.94rem }
+h1, h2, h3 { line-height:1.11; letter-spacing:-.025em; font-weight:700; text-wrap:balance }
+p { color:var(--text); line-height:1.55; font-size:1.125rem; font-weight:500; text-wrap:pretty }
+.hero { display:grid; grid-template-columns:45fr 55fr; align-items:center; padding:clamp(2rem,4vw,4rem) 0 clamp(4rem,6vw,6rem) }
+.intro { text-align:center; position:relative; z-index:1 }
+.logo { width:min(87%,405px); margin:0 auto 1.1rem; filter:drop-shadow(0 6px 0 #77322218) }
+.intro h1 { font-size:clamp(1.7rem,2.7vw,2.25rem) }
+.intro p { margin:1rem auto 1.6rem; width:min(92%,415px) }
+.button {
+  display:inline-flex; gap:.9rem; justify-content:center;
+  text-decoration:none; padding:.95rem 1.75rem;
+  font-size:1.125rem; font-weight:700; border-radius:99px;
+  color:white; background:var(--purple); box-shadow:0 5px 0 var(--ink);
+  transition:transform .17s ease, box-shadow .17s ease;
+}
+.button:hover { color:white; background:#6733ce; text-decoration:none; transform:translateY(-2px); box-shadow:0 7px var(--ink) }
+.button:active { transform:translateY(3px); box-shadow:0 2px var(--ink) }
+.showcase { position:relative; display:grid; place-items:center; aspect-ratio:1 }
+.island {
+  position:absolute; inset:6% 3% 6% 3%;
+  background:url(island.jpg) center 55% / cover;
+  border-radius:55% 45% 45% 55% / 59% 54% 46% 41%;
+  transform:rotate(-8deg);
+  box-shadow:0 0 0 7px #fff,0 11px 0 6px #4e275c1a;
+}
+.phone {
+  width:45%; border:8px solid #24162e; border-radius:15% / 7%; transform:rotate(6deg);
+  box-shadow:0 0 0 2px #836d90, 0 0 0 4px #251731, 0 20px 34px #24162e66;
+}
+.shine, .trail { position:absolute; overflow:visible; filter:drop-shadow(0 3px 0 #fff) }
+.shine { top:1%; left:11%; width:17% }
+.trail { bottom:-1%; right:0; width:33% }
+.steps { background:var(--mint); padding:4rem 0 4.5rem; text-align:center; border-block:2px solid #185a5b28 }
+.steps h2, .article h1 { font-size:clamp(2.4rem,5vw,3.8rem) }
+.steps ol { padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:3rem; margin-top:3rem }
+.steps img { width:min(82%,240px); margin:auto; border:6px solid white; border-radius:1.6rem; box-shadow:0 6px 0 #12414c25, 0 11px 28px #12414c15 }
+.steps h3 { font-size:clamp(1.5rem,2.4vw,1.9rem); margin:1.75rem 0 .65rem }
+.steps p { font-size:1.06rem; max-width:32ch; margin:auto }
+.article { width:min(90%,710px); margin:clamp(2.5rem,6vw,5rem) auto; overflow-wrap:anywhere }
+.article h2 { font-size:clamp(1.45rem,3vw,1.85rem); margin-top:2.2rem }
+.article p { margin-top:.85rem; line-height:1.7 }
+.article .date { font-size:1rem; font-weight:700; color:#685778 }
+.article .button { margin-top:1.5rem }
+.article + footer { border-top:2px dashed #47205822 }
+@media (max-width:850px) {
+  .hero { grid-template-columns:1fr; gap:3rem; padding-top:1.2rem }
+  .logo { width:min(82%,335px) }
+  .showcase { width:min(100%,555px); margin:auto }
+  .phone { border-width:5px }
+  .steps ol { grid-template-columns:1fr }
+  .steps img { width:min(74%,260px) }
+  .steps p { max-width:40ch }
+}
+@media (max-width:580px) {
+  header { padding-block:.8rem; gap:.5rem }
+  .brand { font-size:1.15rem; gap:.45rem }
+  .brand img { width:36px }
+  nav { gap:.9rem; font-size:.93rem }
+  .intro p, .article p { font-size:1.04rem }
+  .intro p { width:100% }
+  .hero { gap:2.4rem; padding-bottom:3rem }
+  .showcase { width:100%; aspect-ratio:auto }
+  .phone { width:57% }
+  .island { inset:12% 2% }
+  .shine { top:3%; left:3% }
+  .trail { bottom:0; right:0; width:27% }
+  footer { flex-direction:column-reverse; gap:.4rem }
+  .steps { padding-block:3rem }
+  .steps ol { margin-top:2rem }
+}
+@media (max-width:355px) {
+  .brand { font-size:1rem }
+  .brand img { width:30px }
+  nav { gap:.7rem; font-size:.87rem }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root { scroll-behavior:auto }
+  .button { transition:none }
+}
