@@ -106,3 +106,7 @@ p { color:var(--text); line-height:1.55; font-size:1.125rem; font-weight:500; te
   :root { scroll-behavior:auto }
   .button { transition:none }
 }
+
+.hero-actions { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; align-items:center }
+.app-store { background:#23152c; color:white }
+.app-store:hover { background:#41304b; color:white }
