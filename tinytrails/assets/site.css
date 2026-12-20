@@ -110,3 +110,35 @@ p { color:var(--text); line-height:1.55; font-size:1.125rem; font-weight:500; te
 .hero-actions { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; align-items:center }
 .app-store { background:#23152c; color:white }
 .app-store:hover { background:#41304b; color:white }
+
+.worlds { text-align:center; padding-block:clamp(3rem,6vw,5rem); border-bottom:2px dashed #47205822 }
+.worlds h2 { font-size:clamp(2.4rem,5vw,3.8rem) }
+.worlds h2 span {
+  display:block; width:fit-content; margin:0 auto 1.1rem; padding:.48rem 1.1rem;
+  font-size:1rem; letter-spacing:.08em; text-transform:uppercase;
+  background:var(--gold); border-radius:1rem .5rem; transform:rotate(-3deg);
+}
+.worlds p { max-width:58ch; margin:1.15rem auto 0; text-wrap:balance }
+.postcards {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,3vw,2.4rem);
+  margin:3.25rem auto 0; padding:0; list-style:none; max-width:1080px;
+}
+.postcards li {
+  position:relative; padding:.68rem; border-radius:.6rem; background:white;
+  box-shadow:0 4px 0 #48275718, 0 10px 24px #48275717;
+}
+.postcards li:first-child { transform:rotate(-2.5deg) }
+.postcards li:last-child { transform:rotate(2.5deg) }
+.postcards li::before {
+  content:""; position:absolute; width:30%; height:1.5rem; top:-.75rem; left:35%;
+  background:#ffdf91bf; transform:rotate(4deg);
+  clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%);
+}
+.postcards li:nth-child(2)::before { transform:rotate(-5deg) }
+.postcards img { width:100%; border-radius:.3rem }
+.postcards h3 { font-size:clamp(1.125rem,2.1vw,1.55rem); padding:.95rem 0 .45rem }
+@media (max-width:850px) {
+  .worlds p { font-size:1.04rem }
+  .postcards { grid-template-columns:1fr; max-width:340px; gap:2.5rem; margin-top:2.75rem }
+  .postcards h3 { font-size:1.35rem }
+}
