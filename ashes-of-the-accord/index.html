@@ -5,43 +5,170 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Ashes of the Accord · Steam Deck</title>
-  <style>
-    * { box-sizing: border-box }
-    body { margin: 0; background: #101f30; color: #fff6db; font: 18px/1.5 system-ui,sans-serif }
-    main { min-height: 100svh; display: grid; align-content: end; position: relative; isolation: isolate; padding: 6vw }
-    img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; z-index: -2 }
-    main::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#101f30 3%,#101f30dc 36%,transparent 78%); z-index: -1 }
-    h1 { font: bold clamp(2.5rem,6.2vw,5.5rem)/1 Georgia,serif; margin: 0 0 .45em; text-shadow: 0 3px 4px #101f30 }
-    a { display: inline-block; padding: .8em 1.4em; background: #ffce68; color: #102338; font-weight: 750; text-decoration: none; box-shadow: 0 5px #ad672b }
-    a:hover, a:focus-visible { background: #fff6db; outline: 3px solid #fff; outline-offset: 6px }
-    p { max-width: 46rem; margin: 1.5rem 0 0; font-size: 1rem }
-    .soon { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1.1rem; margin: 0; line-height: 1.15 }
-    .soon::before { content: ""; grid-row: span 2; width: 1.5rem; height: 2.3rem; background: linear-gradient(#ad672b 0 .35rem,#ffce68 .35rem 1.95rem,#ad672b 1.95rem); box-shadow: 0 0 1.6rem .4rem #ffce6899; animation: lantern 3.2s ease-in-out infinite }
-    .soon strong { font: bold clamp(1.5rem,3.6vw,2.9rem)/1.1 Georgia,serif; color: #ffce68; text-shadow: 0 2px 3px #101f30 }
-    .soon span { font-size: 1.25rem; color: #6fe0c4; margin-top: .3rem }
-    @keyframes lantern { 50% { box-shadow: 0 0 2.4rem .9rem #ffce68b3 } }
-    @media(prefers-reduced-motion:reduce) { .soon::before { animation: none } }
-    p a { display: inline; padding: 0; background: none; color: #6fe0c4; text-decoration: underline; box-shadow: none }
-    p a:hover, p a:focus-visible { background: none; outline-offset: 3px }
-    .log { max-width: 54rem; padding: 3rem 6vw 5rem }
-    .log h2 { font: bold 2rem/1.2 Georgia,serif; margin: 0 0 1rem }
-    .log details { border-top: 1px solid #fff6db33; padding: .9rem 0 }
-    .log summary { cursor: pointer; font-weight: 700; color: #6fe0c4 }
-    .log summary:focus-visible { outline: 3px solid #fff; outline-offset: 4px }
-    .log h3 { font: bold 1.35rem/1.3 Georgia,serif; margin: 1rem 0 .5rem }
-    .log ul { margin: 0; padding-left: 1.2em }
-    .log li { margin: .35rem 0 }
-    .log p { margin: .8rem 0 0 }
-    @media(max-width:650px) { main { padding: 7vw } img { height: 66% } main::before { background: linear-gradient(0deg,#101f30 34%,transparent 80%) } }
-  </style>
+  <meta name="description" content="A voxel role-playing game for Steam Deck, about a winter road that somebody has to pay for.">
+  <meta property="og:title" content="Ashes of the Accord">
+  <meta property="og:description" content="A voxel role-playing game for Steam Deck, about a winter road that somebody has to pay for.">
+  <meta property="og:image" content="https://nostudiodude.github.io/ashes-of-the-accord/media/share.jpg">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="ashes.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="page.css">
+  <script src="page.js" defer></script>
 </head>
 <body>
-  <main>
-    <img src="saltwake.png" alt="The road into Saltwake Ward">
-    <h1>Ashes of the Accord</h1>
-    <p class="soon"><strong>Demo coming soon</strong> <span>Next stop: Steam</span></p>
-    <p>The game has pets, mounts, loot rarity and an endless world. <a href="#v2-change-log">Change log</a></p>
+  <a class="skip" href="#content">Skip to the text</a>
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Ashes of the Accord, top of the page">Ashes of the Accord</a>
+    <nav aria-label="Pages">
+      <a href="wiki/index.html">Wiki</a>
+      <a href="#v2-change-log">Change log</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top">
+      <div class="film">
+        <video src="media/glide.mp4" poster="media/glide-1600.webp" width="1280" height="720" muted loop playsinline preload="none" controls aria-label="A hero glides on a giant moth over the harbor of Reedcross at dusk, past the lighthouse and the moored ships, towards the market and the keep."></video>
+      </div>
+      <div class="ground">
+        <h1>Ashes of <span>the Accord</span></h1>
+        <p class="lead">You wake up without your memory. A note in your glove says you owe your brother a boat.</p>
+        <p class="soon">
+          <svg viewBox="0 0 16 18" width="64" height="72" shape-rendering="crispEdges" aria-hidden="true">
+            <path class="glow far" d="M4 0h8v1h2v2h2v8h-2v2h-2v1H4v-1H2v-2H0V3h2V1h2z"/>
+            <path class="glow near" d="M4 2h8v1h2v7h-2v2H4v-2H2V3h2z"/>
+            <path fill="#6a3728" d="M7 11h2v7H7zM5 10h6v1H5z"/>
+            <path fill="#2f8f94" d="M5 2h6v1H5zM4 3h8v1H4z"/>
+            <path fill="#ffce66" d="M5 4h6v6H5z"/>
+            <path class="flame" d="M6 5h4v4H6z"/>
+          </svg>
+          <strong>Demo coming soon</strong> <span>Next stop: Steam</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="play" aria-labelledby="fights">
+      <div class="words">
+        <h2 id="fights">Step out of the ring</h2>
+        <p>Every attack shows where it will land before it hits. Roll away just before it does, and your next hit deals double damage.</p>
+        <p>A boss changes at half health and gets a second attack. The Kiln Guardian starts to burn the ground you stand on.</p>
+        <p><a href="wiki/pages/fighting.html">How fights work</a></p>
+      </div>
+      <div class="film">
+        <video src="media/boss.mp4" poster="media/boss.webp" width="1280" height="800" muted loop playsinline preload="none" controls aria-label="A Paladin fights the Kiln Guardian, a stone giant with a furnace in its chest. A red ring marks each blow, the hero rolls away and strikes until the giant falls apart."></video>
+      </div>
+    </section>
+
+    <section class="play second" aria-labelledby="classes">
+      <div class="film">
+        <video src="media/fight.mp4" poster="media/fight.webp" width="1280" height="800" muted loop playsinline preload="none" controls aria-label="An Elf warrior fights a horned beast and an ice crab in the snow of the Blue Crevasse, and reaches level 41."></video>
+      </div>
+      <div class="words">
+        <h2 id="classes">Nine classes, three peoples</h2>
+        <p>Humans, Elves and Dwarves have three classes each, and each people starts in its own corner of the map. At level 20 you choose one of two paths for your class.</p>
+        <p>This is an Elf warrior on the Thorn Guard path, at the Blue Crevasse.</p>
+        <p><a href="wiki/pages/classes.html">All classes and skills</a></p>
+      </div>
+    </section>
+
+    <section class="town" aria-labelledby="town">
+      <div class="film">
+        <video src="media/town.mp4" poster="media/town.webp" width="1280" height="800" muted loop playsinline preload="none" controls aria-label="A wizard and a fox walk through Reedcross in the morning, past the guild hall, the market stalls and the fountain, towards the North Gate."></video>
+      </div>
+      <div class="ground">
+        <h2 id="town">Reedcross, the capital</h2>
+        <p>The largest town in the game, with five gates, a harbor and twelve market stalls. Nobody can attack you inside. The fox is a pet, and the quest to win him starts at this market. <a href="wiki/pages/reedcross.html">The city</a></p>
+      </div>
+    </section>
+
+    <section class="harbor" aria-labelledby="harbor">
+      <h2 id="harbor">The harbor</h2>
+      <p>A small boat waits at each of five landings. Take one and sail it around the harbor. The big ships stay where they are, but a ferry goes to Oarsend and Stiltmere. <a href="wiki/pages/reedcross.html#the-harbor">Boats and landings</a></p>
+      <div class="hours">
+        <figure class="wide">
+          <img src="media/harbor-ships-1600.webp" srcset="media/harbor-ships-800.webp 800w, media/harbor-ships-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 700px" alt="Two large ships at a pier in the outer basin, with a crane and warehouses on the quay and the lighthouse on the hill behind." width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>08:31</b> <a href="wiki/pages/reedcross.html#the-harbor">Outer basin</a></figcaption>
+        </figure>
+        <figure>
+          <img src="media/harbor-skiff-1600.webp" srcset="media/harbor-skiff-800.webp 800w, media/harbor-skiff-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 500px" alt="A hero in a green hood sails a small red boat with a striped sail below the red and white lighthouse." width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>09:06</b> <a href="wiki/pages/reedcross.html#sail-a-skiff">A skiff below the lighthouse</a></figcaption>
+        </figure>
+        <figure>
+          <img src="media/harbor-fish-1600.webp" srcset="media/harbor-fish-800.webp 800w, media/harbor-fish-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 500px" alt="The fish market under its long blue roof, with sellers at their counters and a skiff moored in front." width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>09:31</b> <a href="wiki/pages/reedcross.html#the-harbor">Fish market</a></figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="media/harbor-dusk-1600.webp" srcset="media/harbor-dusk-800.webp 800w, media/harbor-dusk-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 700px" alt="The inner basin under a red evening sky, with moored ships, a crane, lit lamps and the roofs of the city behind." width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>17:13</b> <a href="wiki/pages/reedcross.html#the-harbor">Inner basin</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="day" aria-labelledby="day">
+      <h2 id="day">A day lasts 26 minutes</h2>
+      <p>Lamps come on at dusk. After 20:00 the dead rise away from the roads. The hours below are the ones on the game’s clock.</p>
+      <div class="hours">
+        <figure class="wide">
+          <img src="media/snow-ride-1600.webp" srcset="media/snow-ride-800.webp 800w, media/snow-ride-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 700px" alt="A rider on a Thornhart, a deer with leafy antlers, on the snowy road to the walls of Frostwatch." width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>08:00</b> <a href="wiki/pages/rime-pass.html">Rime Pass</a></figcaption>
+        </figure>
+        <figure>
+          <img src="media/floewick-1600.webp" srcset="media/floewick-800.webp 800w, media/floewick-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 500px" alt="Floewick, a village built from old ships on the ice, with an arch made of bones." width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>09:00</b> <a href="wiki/pages/villages.html">Floewick</a></figcaption>
+        </figure>
+        <figure>
+          <img src="media/veilwood-1600.webp" srcset="media/veilwood-800.webp 800w, media/veilwood-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 500px" alt="A Thornhart and its rider under the tall trees of Veilwood." width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>09:00</b> <a href="wiki/pages/veilwood.html">Veilwood</a></figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="media/west-gate-1600.webp" srcset="media/west-gate-800.webp 800w, media/west-gate-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 700px" alt="A rider heads for a gate of Reedcross across the yellow fields of Ember Downs." width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>17:00</b> <a href="wiki/pages/ember-downs.html">Mill Gate, Reedcross</a></figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="media/hearthmill-1600.webp" srcset="media/hearthmill-800.webp 800w, media/hearthmill-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 700px" alt="The main street of Hearthmill under an orange sky, with its windmill, lamps and a hero with a fox." width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>17:36</b> <a href="wiki/pages/hearthmill.html">Hearthmill</a></figcaption>
+        </figure>
+        <figure>
+          <img src="media/frostwatch-1600.webp" srcset="media/frostwatch-800.webp 800w, media/frostwatch-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 500px" alt="People warm themselves at the great oven of Frostwatch while snow falls on the dark square." width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>19:00</b> <a href="wiki/pages/frostwatch.html">Frostwatch</a></figcaption>
+        </figure>
+        <figure class="full">
+          <img src="media/lethwyn-1600.webp" srcset="media/lethwyn-800.webp 800w, media/lethwyn-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 1200px" alt="Green lanterns hang from the trees over the houses of Lethwyn at night." width="1600" height="1000" loading="lazy" decoding="async">
+          <figcaption><b>20:12</b> <a href="wiki/pages/lethwyn.html">Lethwyn</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="inside" aria-labelledby="inside">
+      <h2 id="inside">What is in the game</h2>
+      <dl>
+        <div><dt>Story</dt><dd>Seven chapters and two endings. You choose the ending. <a href="wiki/pages/story.html">Main story</a></dd></div>
+        <div><dt>Quests</dt><dd>People in 13 towns and villages have quests for you. The notice boards have jobs you can do once a day. <a href="wiki/pages/town-quests.html">Town quests</a></dd></div>
+        <div><dt>Enemies</dt><dd>88 kinds, and four dungeons with a boss each. <a href="wiki/pages/enemies.html">Enemies</a></dd></div>
+        <div><dt>Gear</dt><dd>Six grades and five rarities. A smith can make new gear, raise a weapon you like to the next grade, or break what you don’t need. <a href="wiki/pages/crafting.html">Crafting</a></dd></div>
+        <div><dt>Pets and mounts</dt><dd>Fifteen wild animals can join you, and some of them you can ride. Three mounts glide. They cost a lot of coins. <a href="wiki/pages/pets.html">Pets</a></dd></div>
+        <div><dt>The Unwritten Lands</dt><dd>A second world that keeps going as you walk. Enemies there get stronger the farther you go, up to level 80. <a href="wiki/pages/unwritten-lands.html">The endless mode</a></dd></div>
+      </dl>
+    </section>
+
+    <section class="wiki" aria-labelledby="wiki">
+      <a class="map" href="wiki/pages/map.html"><img src="wiki/assets/img/map.webp" alt="Map of the country from above: snow in the north, green forest and orange fields in the middle, sand and sea in the south." width="1400" height="1728" loading="lazy" decoding="async"></a>
+      <div class="words">
+        <h2 id="wiki">The wiki</h2>
+        <p>Every place, enemy, class and piece of gear, with its numbers. Story chapters stay covered until you open them.</p>
+        <form action="wiki/index.html" method="get" role="search">
+          <label for="q">Search the wiki</label>
+          <div><input id="q" name="q" type="search" autocomplete="off" placeholder="A name, a place, an item"><button type="submit">Search</button></div>
+        </form>
+        <ul>
+          <li><a href="wiki/index.html">Front page</a></li>
+          <li><a href="wiki/pages/map.html">Map</a></li>
+          <li><a href="wiki/pages/controls.html">Controls</a></li>
+          <li><a href="wiki/pages/bosses.html">Bosses</a></li>
+        </ul>
+      </div>
+    </section>
   </main>
+
   <section class="log" id="v2-change-log">
     <h2>Change log</h2>
     <details open>
@@ -223,5 +350,9 @@
       <p>The first build in this log. Changes before it were not recorded.</p>
     </details>
   </section>
+
+  <footer>
+    <p>A program played the game for the pictures and movies. The two Reedcross movies and the harbor pictures are from build 1798482258, the others from build 1798463893. <a href="wiki/index.html">Wiki</a> <a href="#top">Back to the top</a></p>
+  </footer>
 </body>
 </html>
