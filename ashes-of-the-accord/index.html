@@ -14,9 +14,13 @@
     h1 { font: bold clamp(2.5rem,6.2vw,5.5rem)/1 Georgia,serif; margin: 0 0 .45em; text-shadow: 0 3px 4px #101f30 }
     a { display: inline-block; padding: .8em 1.4em; background: #ffce68; color: #102338; font-weight: 750; text-decoration: none; box-shadow: 0 5px #ad672b }
     a:hover, a:focus-visible { background: #fff6db; outline: 3px solid #fff; outline-offset: 6px }
-    .downloads { display: flex; flex-wrap: wrap; gap: 1.2rem }
-    a.v2 { background: #6fe0c4; box-shadow: 0 5px #2a7f74 }
     p { max-width: 46rem; margin: 1.5rem 0 0; font-size: 1rem }
+    .soon { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1.1rem; margin: 0; line-height: 1.15 }
+    .soon::before { content: ""; grid-row: span 2; width: 1.5rem; height: 2.3rem; background: linear-gradient(#ad672b 0 .35rem,#ffce68 .35rem 1.95rem,#ad672b 1.95rem); box-shadow: 0 0 1.6rem .4rem #ffce6899; animation: lantern 3.2s ease-in-out infinite }
+    .soon strong { font: bold clamp(1.5rem,3.6vw,2.9rem)/1.1 Georgia,serif; color: #ffce68; text-shadow: 0 2px 3px #101f30 }
+    .soon span { font-size: 1.25rem; color: #6fe0c4; margin-top: .3rem }
+    @keyframes lantern { 50% { box-shadow: 0 0 2.4rem .9rem #ffce68b3 } }
+    @media(prefers-reduced-motion:reduce) { .soon::before { animation: none } }
     p a { display: inline; padding: 0; background: none; color: #6fe0c4; text-decoration: underline; box-shadow: none }
     p a:hover, p a:focus-visible { background: none; outline-offset: 3px }
     .log { max-width: 54rem; padding: 3rem 6vw 5rem }
@@ -35,10 +39,7 @@
   <main>
     <img src="saltwake.png" alt="The road into Saltwake Ward">
     <h1>Ashes of the Accord</h1>
-    <div class="downloads">
-      <a class="v2" href="v2/Ashes-V2-Steam-Deck.zip" download>Download</a>
-    </div>
-    <p>In Desktop Mode, extract the ZIP and add <strong>Play-Ashes-V2.sh</strong> to Steam as a non-Steam game. Leave Proton off.</p>
+    <p class="soon"><strong>Demo coming soon</strong> <span>Next stop: Steam</span></p>
     <p>The game has pets, mounts, loot rarity and an endless world. <a href="#v2-change-log">Change log</a></p>
   </main>
   <section class="log" id="v2-change-log">
