@@ -17,6 +17,17 @@
     .downloads { display: flex; flex-wrap: wrap; gap: 1.2rem }
     a.v2 { background: #6fe0c4; box-shadow: 0 5px #2a7f74 }
     p { max-width: 46rem; margin: 1.5rem 0 0; font-size: 1rem }
+    p a { display: inline; padding: 0; background: none; color: #6fe0c4; text-decoration: underline; box-shadow: none }
+    p a:hover, p a:focus-visible { background: none; outline-offset: 3px }
+    .log { max-width: 54rem; padding: 3rem 6vw 5rem }
+    .log h2 { font: bold 2rem/1.2 Georgia,serif; margin: 0 0 1rem }
+    .log details { border-top: 1px solid #fff6db33; padding: .9rem 0 }
+    .log summary { cursor: pointer; font-weight: 700; color: #6fe0c4 }
+    .log summary:focus-visible { outline: 3px solid #fff; outline-offset: 4px }
+    .log h3 { font: bold 1.35rem/1.3 Georgia,serif; margin: 1rem 0 .5rem }
+    .log ul { margin: 0; padding-left: 1.2em }
+    .log li { margin: .35rem 0 }
+    .log p { margin: .8rem 0 0 }
     @media(max-width:650px) { main { padding: 7vw } img { height: 66% } main::before { background: linear-gradient(0deg,#101f30 34%,transparent 80%) } }
   </style>
 </head>
@@ -26,10 +37,61 @@
     <h1>Ashes of the Accord</h1>
     <div class="downloads">
       <a href="Ashes-Steam-Deck.zip" download>Download for Steam Deck · 92.9 MiB</a>
-      <a class="v2" href="v2/Ashes-V2-Steam-Deck.zip" download>V2 · Download for Steam Deck · 93.0 MiB</a>
+      <a class="v2" href="v2/Ashes-V2-Steam-Deck.zip" download>V2 · Download for Steam Deck · 93.1 MiB</a>
     </div>
     <p>In Desktop Mode, extract the ZIP and add <strong>Play-Ashes.sh</strong> to Steam as a non-Steam game. Leave Proton off.</p>
-    <p><strong>V2</strong> has a new look, pets, mounts, loot rarity and an endless world. Add <strong>Play-Ashes-V2.sh</strong> instead. It installs beside the first version, with its own saves and updates.</p>
+    <p><strong>V2</strong> has a new look, pets, mounts, loot rarity and an endless world. Add <strong>Play-Ashes-V2.sh</strong> instead. It installs beside the first version, with its own saves and updates. <a href="#v2-change-log">Change log</a></p>
   </main>
+  <section class="log" id="v2-change-log">
+    <h2>Ashes V2 change log</h2>
+    <details open>
+      <summary>Build 1798413042 · 27 December 2026</summary>
+      <h3>A bigger Reedcross, and gear that matters</h3>
+      <ul>
+        <li>Reedcross is now a walled city with six gates, a market, a keep, a temple and more than 60 townsfolk. You can walk along the top of the wall.</li>
+        <li>Heroes have eight attributes that grow as you level up. Your gear adds the rest.</li>
+        <li>Gear comes in six grades. There are new slots for a helmet, gloves, boots, two rings and a necklace.</li>
+        <li>Armor belongs to a class. You can still use another class's weapons, but they are weak in your hands.</li>
+        <li>HP and MP potions replace food. Every staff or bow shot now costs a little MP.</li>
+        <li>Your bag has a limit, and shops sell bigger satchels. Every inn has a safe, and all inns share what you put in it.</li>
+        <li>Gliding uses stamina.</li>
+      </ul>
+      <p>Your old saves are converted when you load them, and a backup is kept. Older versions of the game can't open a save from this build.</p>
+    </details>
+    <details>
+      <summary>Build 1798373453 · 27 December 2026</summary>
+      <h3>Tougher enemies, slower levels</h3>
+      <ul>
+        <li>Common enemies move faster and have a second attack. Some of them block, heal, shoot or call for help.</li>
+        <li>Every boss has a second attack and changes at half health.</li>
+        <li>The siege fires are rebuilt. There are fewer of them, and each has its own goal.</li>
+        <li>You level up more slowly in the story, and hunting is worth more.</li>
+        <li>The tunnels under Hearthmill are more than three times bigger, with more monsters and two routes through.</li>
+        <li>Enemies near Hearthmill keep further away from the village.</li>
+        <li>The Ember Downs have their dry, golden look back.</li>
+        <li>Trees, rocks, fences, carts and bridge posts are now solid.</li>
+        <li>A stream runs under the bridge at the Elf start.</li>
+        <li>Fixed a rare crash while the world loads.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Build 1798334557 · 27 December 2026</summary>
+      <h3>Quick fixes</h3>
+      <ul>
+        <li>Walking left and right in the endless world is back to full speed.</li>
+        <li>Arrows in the inventory show whether an item is better or worse than what you wear.</li>
+        <li>XP numbers now sit inside the XP bar.</li>
+        <li>In fire fights, the strongest enemies attack right away instead of waiting.</li>
+        <li>Enemies near Reedcross keep further away from the town.</li>
+        <li>If you attack from a safe zone with an enemy nearby, the game tells you to leave the village first.</li>
+        <li>Dialogue shows the A button on a controller, and the keyboard settings are hidden while you use one.</li>
+        <li>Guards and trainers face the right way.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Build 1798322500 · 26 December 2026</summary>
+      <p>The first build in this log. Changes before it were not recorded.</p>
+    </details>
+  </section>
 </body>
 </html>
